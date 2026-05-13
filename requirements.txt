@@ -1,0 +1,9 @@
+PySide6
+PySide6-WebEngine
+plotly
+pandas
+requests
+feedparser
+openpyxl
+pyarrow
+pyvis
