@@ -11,6 +11,10 @@ _GENERATION_SUBSECTORS = {
     "hidreletrica", "eolica", "solar", "termoeletrica", "biomassa", "nuclear",
 }
 
+_EDIFICACOES_SUBSECTORS = {
+    "residencial", "comercial", "industrial", "infraestrutura_urbana", "hotelaria", "saude",
+}
+
 
 class MainWindow(QMainWindow):
     """Janela principal do aplicativo."""
@@ -21,6 +25,8 @@ class MainWindow(QMainWindow):
         self.setMinimumSize(1200, 750)
         self.setStyleSheet(f"background-color: {COLORS['bg_primary']};")
 
+        self._active_sector = "energia"
+
         # Stack de telas
         self.stack = QStackedWidget()
         self.setCentralWidget(self.stack)
@@ -30,18 +36,21 @@ class MainWindow(QMainWindow):
         from src.ui.energy_page import EnergyPage
         from src.ui.generation_geo_page import GenerationGeoPage
         from src.ui.subsector_page import SubsectorPage
+        from src.ui.edificacoes_page import EdificacoesPage
         from src.ui.news_panel import NewsPanel
 
         self.landing_page        = LandingPage()
         self.energy_page         = EnergyPage()
-        self.generation_geo_page = GenerationGeoPage()   # Tela 3-A: Geração (mapas)
-        self.subsector_page      = SubsectorPage()       # Tela 3-B: Transmissão / Distribuição
+        self.generation_geo_page = GenerationGeoPage()   # index 2: Geração (mapas)
+        self.subsector_page      = SubsectorPage()       # index 3: Transmissão / Distribuição / Edificações
+        self.edificacoes_page    = EdificacoesPage()     # index 4: seleção de subsetor de Edificações
 
         # Adicionar telas ao stack
         self.stack.addWidget(self.landing_page)          # index 0
         self.stack.addWidget(self.energy_page)           # index 1
         self.stack.addWidget(self.generation_geo_page)   # index 2
         self.stack.addWidget(self.subsector_page)        # index 3
+        self.stack.addWidget(self.edificacoes_page)      # index 4
 
         # Painel de noticias (flutuante sobre a janela principal)
         self.news_panel = NewsPanel(parent=self)
@@ -55,27 +64,39 @@ class MainWindow(QMainWindow):
         self.generation_geo_page.back_requested.connect(self._go_to_energy)
         self.generation_geo_page.news_requested.connect(self._on_news_requested)
 
-        # Subsector page (transmissão / distribuição)
-        self.subsector_page.back_requested.connect(self._go_to_energy)
+        # Subsector page (transmissão / distribuição / edificações)
+        self.subsector_page.back_requested.connect(self._go_back_from_subsector)
         self.subsector_page.news_requested.connect(self._on_news_requested)
+
+        # Edificações page
+        self.edificacoes_page.subsector_selected.connect(self._on_subsector_selected)
+        self.edificacoes_page.back_requested.connect(self._go_to_landing)
 
         # Iniciar na landing page
         self.stack.setCurrentIndex(0)
 
     def _on_sector_selected(self, sector_id: str):
         if sector_id == "energia":
+            self._active_sector = "energia"
             self.stack.setCurrentIndex(1)
+        elif sector_id == "edificacoes":
+            self._active_sector = "edificacoes"
+            self.stack.setCurrentIndex(4)
 
     def _on_subsector_selected(self, subsector_id: str):
         if subsector_id in _GENERATION_SUBSECTORS:
-            # Update the subsector_page tab indicator too (for consistency)
-            # but route to generation geo page
             self.generation_geo_page.load(subsector_id)
             self.stack.setCurrentIndex(2)
         else:
-            # Transmissão / Distribuição → old page
+            # Transmissão, Distribuição ou Edificações → SubsectorPage
             self.subsector_page.load_subsector(subsector_id)
             self.stack.setCurrentIndex(3)
+
+    def _go_back_from_subsector(self):
+        if self._active_sector == "edificacoes":
+            self.stack.setCurrentIndex(4)
+        else:
+            self.stack.setCurrentIndex(1)
 
     def _on_news_requested(self, subsector_id: str, keywords: list):
         self.news_panel.open_for_subsector(subsector_id, keywords)

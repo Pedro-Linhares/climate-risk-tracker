@@ -244,7 +244,79 @@ _NEWS: dict[str, list[dict]] = {
         {"icon": "\U0001F50B", "title": "Armazenamento distribuído cresce 120% no ano",
          "desc": "Baterias residenciais somam 1,24 GWh; reduzem pico de demanda.", "date": "01/05", "time": "09:00"},
     ],
-}
+    # ── Edificacoes ──────────────────────────────────────────────
+    "residencial": [
+        {"icon": "\U0001F3E0", "title": "Ondas de calor elevam demanda de resfriamento",
+         "desc": "Consumo residencial de energia sobe 18% no verao.", "date": "03/05", "time": "09:00"},
+        {"icon": "\U0001F327", "title": "Chuvas intensas causam alagamentos em SP",
+         "desc": "400 imoveis afetados; seguradoras registram aumento de 32% nos acionamentos.", "date": "02/05", "time": "16:00"},
+        {"icon": "\U0001F321", "title": "Temperatura media do pais sobe 1,8 °C",
+         "desc": "INMET registra tendencia de alta que impacta conforto termico residencial.", "date": "02/05", "time": "11:00"},
+        {"icon": "\U0001F4B0", "title": "Seguro residencial sobe 22% com eventos extremos",
+         "desc": "Alagamentos e granizo elevam sinistros em regioes Sudeste e Sul.", "date": "01/05", "time": "14:00"},
+        {"icon": "\U0001F6E1", "title": "Nova norma exige resistencia climatica em edificios",
+         "desc": "ABNT publica revisao que obriga isolamento termico em novas construcoes.", "date": "01/05", "time": "10:00"},
+    ],
+    "comercial": [
+        {"icon": "\U0001F4A1", "title": "Calor recorde eleva consumo de ar-condicionado",
+         "desc": "Shopping centers registram aumento de 25% na conta de energia.", "date": "03/05", "time": "08:30"},
+        {"icon": "\U0001F327", "title": "Enchentes afetam centros comerciais no RS",
+         "desc": "12 shoppings fechados; prejuizo estimado em R$ 180 mi.", "date": "02/05", "time": "15:00"},
+        {"icon": "\U0001F4CA", "title": "Eficiencia energetica vira diferencial competitivo",
+         "desc": "Edificios com certificacao LEED registram 30% menos gasto com energia.", "date": "02/05", "time": "10:00"},
+        {"icon": "⚠", "title": "CEMADEN emite alerta para granizo no Sul",
+         "desc": "Coberturas e fachadas de vidro podem ser danificadas.", "date": "01/05", "time": "17:00"},
+        {"icon": "\U0001F4B8", "title": "Seguradoras sobem franquias para imoveis em area de risco",
+         "desc": "Revision de apolicies atinge 8% dos contratos comerciais no Brasil.", "date": "01/05", "time": "09:00"},
+    ],
+    "industrial": [
+        {"icon": "\U0001F321", "title": "Calor afeta produtividade em fabricas sem climatizacao",
+         "desc": "Pesquisa FIESP aponta queda de 11% na eficiencia operacional acima de 35 °C.", "date": "03/05", "time": "07:30"},
+        {"icon": "\U0001F4A7", "title": "Escassez hidrica ameaca processos industriais intensivos",
+         "desc": "Setores quimico e metalurgico ja enfrentam restricoes de captacao.", "date": "02/05", "time": "14:00"},
+        {"icon": "⚡", "title": "Interrupcoes eletricas custam R$ 2,3 bi ao setor",
+         "desc": "Eventos climaticos extremos causam 340 horas de interrupcao em 2024.", "date": "02/05", "time": "10:00"},
+        {"icon": "\U0001F525", "title": "Incendios em galpoes industriais sobem 28%",
+         "desc": "Ondas de calor e baixa umidade ampliam risco em areas logisticas.", "date": "01/05", "time": "15:30"},
+        {"icon": "\U0001F6E0", "title": "ABNT revisa normas de resistencia estrutural ao vento",
+         "desc": "Novos padroes para coberturas industriais em regioes de alta pluviometria.", "date": "01/05", "time": "09:00"},
+    ],
+    "infraestrutura_urbana": [
+        {"icon": "\U0001F327", "title": "Alagamentos danificam 340 km de vias em SP",
+         "desc": "Prefeitura decreta estado de atencao; obras de drenagem aceleradas.", "date": "03/05", "time": "06:30"},
+        {"icon": "\U0001F321", "title": "Ilhas de calor agravam crise hidrica urbana",
+         "desc": "Temperatura em areas pavimentadas supera 42 °C no Sudeste.", "date": "02/05", "time": "14:00"},
+        {"icon": "\U0001F333", "title": "Queda de arvores interdita 80 ruas apos temporal",
+         "desc": "Defesa Civil mobiliza 500 equipes para desobstrucao em BH.", "date": "02/05", "time": "09:00"},
+        {"icon": "\U0001F4CA", "title": "Municipios investem R$ 4,2 bi em drenagem urbana",
+         "desc": "Programa federal financia obras de controle de enchentes em 120 cidades.", "date": "01/05", "time": "13:00"},
+        {"icon": "⚠", "title": "Pontes e viadutos monitorados apos chuvas intensas",
+         "desc": "DNIT instala sensores de recalque em 48 estruturas criticas.", "date": "01/05", "time": "10:00"},
+    ],
+    "hotelaria": [
+        {"icon": "\U0001F321", "title": "Calor extremo amplia demanda por hoteis com piscina",
+         "desc": "Ocupacao sobe 18% no litoral no pico do verao.", "date": "03/05", "time": "09:00"},
+        {"icon": "\U0001F327", "title": "Enchentes cancelem 12 mil reservas no RS",
+         "desc": "Setor hoteleiro estima perdas de R$ 90 mi em maio.", "date": "02/05", "time": "15:00"},
+        {"icon": "\U0001F4B0", "title": "Seguros contra eventos climaticos crescem 35%",
+         "desc": "Hoteis de praia lideram contratacao de apolicies amplas.", "date": "02/05", "time": "11:00"},
+        {"icon": "\U0001F4A1", "title": "Consumo de energia em resorts sobe 30% no verao",
+         "desc": "Climatizacao e piscinas aquecidas elevam conta de energia.", "date": "01/05", "time": "14:00"},
+        {"icon": "\U0001F6E1", "title": "Certificacao sustentavel vira exigencia de redes globais",
+         "desc": "Grupos como Marriott e Hilton exigem ESG em novos contratos de franquia.", "date": "01/05", "time": "09:00"},
+    ],
+    "saude": [
+        {"icon": "\U0001F321", "title": "Ondas de calor aumentam internacoes por insolacao",
+         "desc": "Hospitais publicos registram alta de 40% em atendimentos termicos.", "date": "03/05", "time": "08:00"},
+        {"icon": "\U0001F327", "title": "Enchentes elevam risco de doencas de veiculacao hidrica",
+         "desc": "Surtos de leptospirose e hepatite A registrados em 5 estados.", "date": "02/05", "time": "16:00"},
+        {"icon": "⚡", "title": "Falta de energia em hospitais preocupa ANS",
+         "desc": "Eventos extremos causaram 18 interrupcoes em UTIs em 2024.", "date": "02/05", "time": "10:30"},
+        {"icon": "\U0001F4A7", "title": "Seca aumenta concentracao de poluentes no ar",
+         "desc": "INCA alerta para alta de 22% em internacoes respiratorias no CO.", "date": "01/05", "time": "15:00"},
+        {"icon": "\U0001F6E0", "title": "Ministerio Saude publica protocolo de emergencia climatica",
+         "desc": "Unidades de saude devem ter plano de contingencia para eventos extremos.", "date": "01/05", "time": "09:00"},
+    ],}
 
 
 # ══════════════════════════════════════════════════════════════════
@@ -322,12 +394,12 @@ class SubsectorPage(QWidget):
 
         tl.addStretch()
 
-        title = QLabel("\u26A1\u2002 Energia Elétrica")
-        title.setStyleSheet(
+        self._header_title_lbl = QLabel("\u26A1\u2002 Energia Elétrica")
+        self._header_title_lbl.setStyleSheet(
             f"font-size: 22px; font-weight: bold; "
             f"color: {COLORS['text_primary']}; background: transparent;"
         )
-        tl.addWidget(title)
+        tl.addWidget(self._header_title_lbl)
 
         tl.addStretch()
         spacer = QWidget()
@@ -386,8 +458,14 @@ class SubsectorPage(QWidget):
     def load_subsector(self, subsector_id: str):
         """Reconstroi o dashboard para o subsetor informado."""
         self._current_subsector = subsector_id
-        from config.sectors import get_segment_for_subsector
-        self._update_tab_indicator(get_segment_for_subsector(subsector_id))
+        from config.sectors import get_segment_for_subsector, get_sector_for_subsector
+        _sector = get_sector_for_subsector(subsector_id)
+        if _sector:
+            self._header_title_lbl.setText(f"{_sector['icon']}  {_sector['name']}")
+        if _sector and _sector["id"] == "energia":
+            self._update_tab_indicator(get_segment_for_subsector(subsector_id))
+        else:
+            self._update_tab_indicator("")
         config = get_dashboard_config(subsector_id)
         if not config:
             return
@@ -1061,73 +1139,128 @@ class SubsectorPage(QWidget):
     # ── Resumo / Sensibilidade (inf. esq.) ───────────────────────
 
     def _build_summary_block(self, config: dict, data: dict = None) -> QFrame:
-        """Bloco de resumo executivo com gauge e insights."""
+        """Bloco de resumo executivo - badge de exposicao + insights + dados ao vivo."""
         frame = _card_frame()
         lay = QVBoxLayout(frame)
         lay.setContentsMargins(16, 14, 16, 14)
-        lay.setSpacing(8)
-
-        title_lbl = QLabel("Resumo do Segmento")
-        title_lbl.setStyleSheet(
-            f"font-size: 14px; font-weight: bold; "
-            f"color: {COLORS['text_primary']}; background: transparent;"
-        )
-        lay.addWidget(title_lbl)
-
-        sub_lbl = QLabel("Sensibilidade climática  •  Exposição atual")
-        sub_lbl.setStyleSheet(
-            f"color: {COLORS['text_muted']}; font-size: 11px; background: transparent;"
-        )
-        lay.addWidget(sub_lbl)
+        lay.setSpacing(6)
 
         summary_cfg = config.get("climate_summary", {})
-        # Recalcular nível de exposição a partir dos dados reais
         dynamic_level = self._compute_exposure_level(config, data or {})
         if dynamic_level:
             summary_cfg = dict(summary_cfg)
             summary_cfg["exposure_level"] = dynamic_level
 
-        # Conteudo: gauge (esquerda) + insights (direita)
-        content = QHBoxLayout()
-        content.setSpacing(12)
-
-        # Gauge Plotly
-        gauge_widget = ChartWidget(min_height=160)
-        gauge_fig = self._build_gauge_figure(summary_cfg)
-        gauge_fig.update_layout(template=PLOTLY_TEMPLATE)
-        gauge_widget.set_figure(gauge_fig)
-        gauge_widget.setFixedWidth(170)
-        content.addWidget(gauge_widget)
-
-        # Insights
-        insights_frame = QFrame()
-        insights_frame.setStyleSheet("background: transparent;")
-        il = QVBoxLayout(insights_frame)
-        il.setContentsMargins(0, 0, 0, 0)
-        il.setSpacing(10)
-
+        level = summary_cfg.get("exposure_level", "Media")
+        badge_color = (
+            "#EF5350" if level in ("Alta", "Muito Alta")
+            else "#FFA726" if "Media" in level
+            else "#66BB6A"
+        )
         accent = config.get("accent_color", COLORS["accent"])
-        for insight in summary_cfg.get("insights", []):
-            row = QHBoxLayout()
-            row.setSpacing(8)
-            dot = QLabel("\u2022")
-            dot.setStyleSheet(f"color: {accent}; font-size: 16px; background: transparent;")
-            dot.setAlignment(Qt.AlignmentFlag.AlignTop)
-            dot.setFixedWidth(12)
-            row.addWidget(dot)
-            txt = QLabel(insight)
-            txt.setStyleSheet(
-                f"color: {COLORS['text_secondary']}; font-size: 12px; background: transparent;"
-            )
-            txt.setWordWrap(True)
-            row.addWidget(txt, 1)
-            il.addLayout(row)
 
-        il.addStretch()
-        content.addWidget(insights_frame, 1)
-        lay.addLayout(content, 1)
+        # Cabecalho: titulo + badge de exposicao
+        header = QHBoxLayout()
+        title_lbl = QLabel("Resumo do Segmento")
+        _tp = COLORS["text_primary"]
+        title_lbl.setStyleSheet(
+            f"font-size: 14px; font-weight: bold; color: {_tp}; background: transparent;"
+        )
+        header.addWidget(title_lbl)
+        header.addStretch()
+
+        badge = QLabel(f"●  {level}")
+        badge.setStyleSheet(f"""
+            color: {badge_color};
+            background-color: {badge_color}18;
+            border: 1px solid {badge_color}55;
+            border-radius: 10px;
+            font-size: 11px; font-weight: bold;
+            padding: 3px 12px;
+        """)
+        header.addWidget(badge)
+        lay.addLayout(header)
+
+        sep = QFrame()
+        sep.setFrameShape(QFrame.Shape.HLine)
+        _bd = COLORS["border"]
+        sep.setStyleSheet(f"background-color: {_bd}; max-height: 1px; margin: 2px 0;")
+        lay.addWidget(sep)
+
+        insights = summary_cfg.get("insights", [])
+        items = summary_cfg.get("items", [])
+        _ts = COLORS["text_secondary"]
+
+        if insights:
+            for insight in insights[:4]:
+                row = QHBoxLayout()
+                row.setSpacing(8)
+                dot = QLabel("•")
+                dot.setStyleSheet(f"color: {accent}; font-size: 15px; background: transparent;")
+                dot.setAlignment(Qt.AlignmentFlag.AlignTop)
+                dot.setFixedWidth(12)
+                row.addWidget(dot)
+                txt = QLabel(insight)
+                txt.setStyleSheet(f"color: {_ts}; font-size: 12px; background: transparent;")
+                txt.setWordWrap(True)
+                row.addWidget(txt, 1)
+                lay.addLayout(row)
+        elif items:
+            for item in items[:4]:
+                row = QHBoxLayout()
+                row.setSpacing(8)
+                dot = QLabel("•")
+                dot.setStyleSheet(f"color: {accent}; font-size: 15px; background: transparent;")
+                dot.setAlignment(Qt.AlignmentFlag.AlignTop)
+                dot.setFixedWidth(12)
+                row.addWidget(dot)
+                lbl_txt = QLabel(f"<b>{item['label']}:</b> {item['value']}")
+                lbl_txt.setTextFormat(Qt.TextFormat.RichText)
+                lbl_txt.setStyleSheet(f"color: {_ts}; font-size: 12px; background: transparent;")
+                lbl_txt.setWordWrap(True)
+                row.addWidget(lbl_txt, 1)
+                lay.addLayout(row)
+
+        lay.addStretch()
+
+        live = self._summary_live_pills(data or {})
+        if live:
+            pills_row = QHBoxLayout()
+            pills_row.setSpacing(8)
+            _tm = COLORS["text_muted"]
+            _bg = COLORS["bg_primary"]
+            _br = COLORS["border"]
+            for pill_cfg in live:
+                pill = QLabel(f"{pill_cfg['icon']}  {pill_cfg['label']}: {pill_cfg['value']}")
+                pill.setStyleSheet(f"""
+                    color: {_tm};
+                    background-color: {_bg};
+                    border: 1px solid {_br};
+                    border-radius: 8px;
+                    font-size: 11px;
+                    padding: 3px 10px;
+                """)
+                pills_row.addWidget(pill)
+            pills_row.addStretch()
+            lay.addLayout(pills_row)
+
         return frame
 
+    def _summary_live_pills(self, data: dict) -> list[dict]:
+        """Retorna ate 3 metricas ao vivo para as pills do Resumo."""
+        pills = []
+        weather = data.get("weather")
+        if weather is not None:
+            if "temperature_2m_mean" in weather.columns:
+                v = weather["temperature_2m_mean"].tail(7).mean()
+                pills.append({"icon": "\U0001F321", "label": "Temp. 7d", "value": f"{v:.1f} °C"})
+            if "precipitation_sum" in weather.columns:
+                v = weather["precipitation_sum"].tail(7).sum()
+                pills.append({"icon": "\U0001F327", "label": "Chuva 7d", "value": f"{v:.0f} mm"})
+        ear_pct = data.get("ear_pct")
+        if ear_pct:
+            pills.append({"icon": "\U0001F4A7", "label": "EAR", "value": f"{ear_pct}%"})
+        return pills[:3]
     def _compute_exposure_level(self, config: dict, data: dict) -> str | None:
         """
         Calcula o nivel de exposicao climatica dinamicamente a partir dos dados reais.
@@ -1202,67 +1335,6 @@ class SubsectorPage(QWidget):
                 return "Baixa"
         except Exception:
             return None
-
-    def _build_gauge_figure(self, summary_cfg: dict) -> go.Figure:
-        """Gauge speedometer mostrando nivel de exposicao climatica."""
-        level_map = {
-            "Baixa": 15, "Media": 42, "Media-Alta": 65, "Alta": 80, "Muito Alta": 95
-        }
-        level = summary_cfg.get("exposure_level", "Media")
-        val = level_map.get(level, 50)
-
-        color_val = (
-            "#EF5350" if val >= 70 else
-            "#FFA726" if val >= 45 else
-            "#66BB6A"
-        )
-
-        fig = go.Figure(go.Indicator(
-            mode="gauge",
-            value=val,
-            gauge=dict(
-                axis=dict(range=[0, 100], visible=False),
-                bar=dict(color=color_val, thickness=0.3),
-                bgcolor="rgba(0,0,0,0)",
-                borderwidth=0,
-                steps=[
-                    dict(range=[0, 35], color="rgba(27,94,32,0.55)"),
-                    dict(range=[35, 65], color="rgba(245,127,23,0.55)"),
-                    dict(range=[65, 100], color="rgba(183,28,28,0.55)"),
-                ],
-            ),
-        ))
-
-        # Labels abaixo
-        fig.add_annotation(
-            x=0.5, y=0.22, xref="paper", yref="paper",
-            text=f"<b>{level}</b>",
-            font=dict(size=18, color=color_val),
-            showarrow=False,
-        )
-        fig.add_annotation(
-            x=0.5, y=0.05, xref="paper", yref="paper",
-            text="Exposição Climática",
-            font=dict(size=11, color=COLORS["text_muted"]),
-            showarrow=False,
-        )
-        # Labels de escala
-        for x_pos, label in [(0.05, "Baixa"), (0.95, "Muito Alta")]:
-            fig.add_annotation(
-                x=x_pos, y=-0.08, xref="paper", yref="paper",
-                text=label,
-                font=dict(size=9, color=COLORS["text_muted"]),
-                showarrow=False,
-            )
-
-        fig.update_layout(
-            height=160,
-            margin=dict(l=10, r=10, t=10, b=30),
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color=COLORS["text_primary"]),
-        )
-        return fig
 
     # ── Cards secundarios 2×2 (inf. centro) ──────────────────────
 

@@ -1808,6 +1808,852 @@ DASHBOARD_CONFIG = {
             {"metric": "irradiation", "threshold_low": 3.5, "label": "Irradiacao baixa — impacto MMGD"},
         ],
     },
+
+    "residencial": {
+        "title": "Residencial",
+        "icon": "\U0001F3E0",
+        "accent_color": "#66BB6A",
+
+        "operational_cards": [
+            {
+                "id": "cub_m2",
+                "label": "CUB Nacional",
+                "icon": "\U0001F4CF",
+                "unit": "R$/m²",
+                "data_key": "cub_m2",
+                "fallback_value": "2.847",
+                "fallback_variation": "▲ 0,8%",
+            },
+            {
+                "id": "vso",
+                "label": "VSO",
+                "icon": "\U0001F3E0",
+                "unit": "%",
+                "data_key": "vso",
+                "fallback_value": "62,4",
+                "fallback_variation": "▼ 3,1 p.p.",
+            },
+            {
+                "id": "inadimplencia_imob",
+                "label": "Inadimplência Imob.",
+                "icon": "⚠",
+                "unit": "%",
+                "data_key": "inadimplencia_imob",
+                "fallback_value": "1,8",
+                "fallback_variation": "▲ 0,2 p.p.",
+            },
+            {
+                "id": "taxa_juros_imob",
+                "label": "Taxa Juros SBPE",
+                "icon": "\U0001F4B0",
+                "unit": "% a.a.",
+                "data_key": "taxa_juros_imob",
+                "fallback_value": "11,2",
+                "fallback_variation": "▼ 0,1 p.p.",
+            },
+        ],
+
+        "main_risk_charts": [
+            {
+                "id": "precipitacao",
+                "title": "Precipitação",
+                "subtitle": "Anomalia (%) • Acumulado 30 dias",
+                "data_source": "weather",
+                "weather_var": "precipitation_sum",
+                "location": "sudeste",
+                "chart_type": "bar_anomaly",
+                "color": "#66BB6A",
+                "days": 180,
+            },
+            {
+                "id": "temperatura_max",
+                "title": "Temperatura Máxima",
+                "subtitle": "°C • Máxima diária — ondas de calor",
+                "data_source": "weather",
+                "weather_var": "temperature_2m_max",
+                "location": "sudeste",
+                "chart_type": "bar_anomaly",
+                "color": "#FF7043",
+                "days": 180,
+            },
+        ],
+
+        "secondary_risk_cards": [
+            {
+                "id": "temp_maxima",
+                "label": "Temperatura Máxima",
+                "sublabel": "°C (média 7 dias)",
+                "data_key": "temperature_max",
+                "fallback_value": "32,4",
+                "fallback_variation": "▲ 2,1 °C",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "chuva_acumulada",
+                "label": "Chuva Acumulada",
+                "sublabel": "mm (30 dias)",
+                "data_key": "precip_30d",
+                "fallback_value": "87",
+                "fallback_variation": "▼ 18%",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "incc_acumulado",
+                "label": "INCC Acumulado",
+                "sublabel": "% 12 meses",
+                "data_key": "incc_12m",
+                "fallback_value": "7,3",
+                "fallback_variation": "▲ 0,4 p.p.",
+                "variation_label": "vs ano anterior",
+            },
+            {
+                "id": "ltv_medio",
+                "label": "LTV Médio",
+                "sublabel": "Financiamento / Valor",
+                "data_key": "ltv_medio",
+                "fallback_value": "62%",
+                "fallback_variation": "▲ 1,2 p.p.",
+                "variation_label": "vs trimestre anterior",
+            },
+        ],
+
+        "climate_summary": {
+            "title": "Sensibilidade Climática — Residencial",
+            "items": [
+                {"label": "Evento crítico",   "value": "Precipitação > P95 → dano ao colateral → LTV rompido"},
+                {"label": "Crônico (2040)",   "value": "ΔT +2°C → custo seguro +15-30% e deságio em zonas de risco"},
+                {"label": "Regulatório",      "value": "BCB Res. 4.943 exige divulgação TCFD — risco de transição"},
+                {"label": "Índices chave",    "value": "CUB, INCC, VSO, LTV, Inadimplência SFH (BCB 21083)"},
+            ],
+        },
+
+        "news_keywords": [
+            "residencial", "habitação", "incorporadora", "construtora", "loteamento",
+            "sbpe", "fgts", "minha casa minha vida", "incc", "cub", "distrato",
+            "enchente", "inundação", "deslizamento", "onda de calor", "risco climático imóvel",
+        ],
+
+        "alert_rules": [
+            {
+                "id": "precipitacao_alta",
+                "condition": "precipitation_sum_anomaly < -20",
+                "severity": "high",
+                "title": "Precipitação extrema detectada",
+                "description": "Chuvas acima de P95 histórico — risco elevado de danos a colaterais residenciais.",
+            },
+            {
+                "id": "onda_de_calor",
+                "condition": "temperature_2m_max > 38",
+                "severity": "medium",
+                "title": "Onda de calor ativa",
+                "description": "Temperatura máxima > 38°C — aumento de demanda energética e risco de sinistros.",
+            },
+        ],
+    },
+
+    # ================================================================
+    # COMERCIAL
+    # ================================================================
+    "comercial": {
+        "title": "Comercial",
+        "icon": "\U0001F3E2",
+        "accent_color": "#F5A623",
+
+        "operational_cards": [
+            {
+                "id": "vacancia",
+                "label": "Taxa de Vacância",
+                "icon": "\U0001F4CA",
+                "unit": "%",
+                "data_key": "vacancia_pct",
+                "fallback_value": "21,3",
+                "fallback_variation": "▼ 0,8 p.p.",
+            },
+            {
+                "id": "absorcao_abl",
+                "label": "Absorção Líq. ABL",
+                "icon": "\U0001F3E2",
+                "unit": "m²",
+                "data_key": "absorcao_abl",
+                "fallback_value": "142k",
+                "fallback_variation": "▲ 12%",
+            },
+            {
+                "id": "cap_rate",
+                "label": "Cap Rate",
+                "icon": "\U0001F4B0",
+                "unit": "%",
+                "data_key": "cap_rate",
+                "fallback_value": "8,4",
+                "fallback_variation": "▲ 0,3 p.p.",
+            },
+            {
+                "id": "custo_retrofit",
+                "label": "Custo de Retrofit",
+                "icon": "\U0001F527",
+                "unit": "R$/m²",
+                "data_key": "custo_retrofit",
+                "fallback_value": "380",
+                "fallback_variation": "▲ 5%",
+            },
+        ],
+
+        "main_risk_charts": [
+            {
+                "id": "temperatura_max",
+                "title": "Temperatura Máxima",
+                "subtitle": "°C • UHI — ilha de calor urbano",
+                "data_source": "weather",
+                "weather_var": "temperature_2m_max",
+                "location": "sudeste",
+                "chart_type": "bar_anomaly",
+                "color": "#F5A623",
+                "days": 180,
+            },
+            {
+                "id": "precipitacao",
+                "title": "Precipitação / Alagamentos",
+                "subtitle": "Anomalia (%) • Acumulado 30 dias",
+                "data_source": "weather",
+                "weather_var": "precipitation_sum",
+                "location": "sudeste",
+                "chart_type": "bar_anomaly",
+                "color": "#4FC3F7",
+                "days": 180,
+            },
+        ],
+
+        "secondary_risk_cards": [
+            {
+                "id": "temp_max",
+                "label": "Temperatura Máxima",
+                "sublabel": "°C (média 7 dias)",
+                "data_key": "temperature_max",
+                "fallback_value": "33,1",
+                "fallback_variation": "▲ 1,8 °C",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "chuva_30d",
+                "label": "Chuva Acumulada",
+                "sublabel": "mm (30 dias)",
+                "data_key": "precip_30d",
+                "fallback_value": "95",
+                "fallback_variation": "▲ 14%",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "custo_energia",
+                "label": "Eficiência Energética",
+                "sublabel": "kWh/m²/ano (benchmark)",
+                "data_key": "eficiencia_energetica",
+                "fallback_value": "280",
+                "fallback_variation": "▼ 3%",
+                "variation_label": "vs ano anterior",
+            },
+            {
+                "id": "spread_cri",
+                "label": "Spread CRI vs. NTN-B",
+                "sublabel": "bps",
+                "data_key": "spread_cri",
+                "fallback_value": "145",
+                "fallback_variation": "▲ 12 bps",
+                "variation_label": "vs mês anterior",
+            },
+        ],
+
+        "climate_summary": {
+            "title": "Sensibilidade Climática — Comercial",
+            "items": [
+                {"label": "Evento crítico",   "value": "Alagamento → interrupção operações → queda de receita de locação"},
+                {"label": "Crônico (2040)",   "value": "Calor urbano → custo AVAC +20% → pressão sobre cap rate"},
+                {"label": "Regulatório",      "value": "LEED/BREEAM → desconto de 10-20% em ativos sem certificação"},
+                {"label": "Índices chave",    "value": "Vacância, Absorção ABL, Cap Rate, Custo retrofit (R$/m²)"},
+            ],
+        },
+
+        "news_keywords": [
+            "comercial", "laje corporativa", "escritório", "vacância", "absorção", "cap rate",
+            "leed", "certificação verde", "esg imobiliário", "cri", "fii", "retrofit",
+            "alagamento", "calor urbano", "ilha de calor",
+        ],
+
+        "alert_rules": [
+            {
+                "id": "onda_calor_urbano",
+                "condition": "temperature_2m_max > 37",
+                "severity": "medium",
+                "title": "Ilha de calor urbano elevada",
+                "description": "Temperatura > 37°C — pressão sobre eficiência energética e custo AVAC em lajes.",
+            },
+        ],
+    },
+
+    # ================================================================
+    # INDUSTRIAL
+    # ================================================================
+    "industrial": {
+        "title": "Industrial",
+        "icon": "\U0001F3ED",
+        "accent_color": "#FF7043",
+
+        "operational_cards": [
+            {
+                "id": "ocupacao_galpoes",
+                "label": "Ocup. Galpões Logísticos",
+                "icon": "\U0001F4E6",
+                "unit": "%",
+                "data_key": "ocupacao_galpoes",
+                "fallback_value": "94,2",
+                "fallback_variation": "▲ 1,3 p.p.",
+            },
+            {
+                "id": "absorcao_industrial",
+                "label": "Absorção ABL Industrial",
+                "icon": "\U0001F3ED",
+                "unit": "m²",
+                "data_key": "absorcao_industrial",
+                "fallback_value": "980k",
+                "fallback_variation": "▲ 8%",
+            },
+            {
+                "id": "custo_energia_ind",
+                "label": "Custo de Energia",
+                "icon": "⚡",
+                "unit": "R$/MWh",
+                "data_key": "custo_energia_ind",
+                "fallback_value": "412",
+                "fallback_variation": "▲ 3,2%",
+            },
+            {
+                "id": "stress_hidrico",
+                "label": "Stress Hídrico (WRI)",
+                "icon": "\U0001F4A7",
+                "unit": "score",
+                "data_key": "stress_hidrico",
+                "fallback_value": "2,8",
+                "fallback_variation": "▲ 0,2",
+            },
+        ],
+
+        "main_risk_charts": [
+            {
+                "id": "precipitacao",
+                "title": "Precipitação — Risco Inundação",
+                "subtitle": "Anomalia (%) • Acumulado 30 dias",
+                "data_source": "weather",
+                "weather_var": "precipitation_sum",
+                "location": "sudeste",
+                "chart_type": "bar_anomaly",
+                "color": "#FF7043",
+                "days": 180,
+            },
+            {
+                "id": "temperatura_max",
+                "title": "Temperatura Máxima",
+                "subtitle": "°C • Stress operacional por calor",
+                "data_source": "weather",
+                "weather_var": "temperature_2m_max",
+                "location": "sudeste",
+                "chart_type": "bar_anomaly",
+                "color": "#FFCA28",
+                "days": 180,
+            },
+        ],
+
+        "secondary_risk_cards": [
+            {
+                "id": "temp_max",
+                "label": "Temperatura Máxima",
+                "sublabel": "°C (média 7 dias)",
+                "data_key": "temperature_max",
+                "fallback_value": "31,8",
+                "fallback_variation": "▲ 1,4 °C",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "chuva_30d",
+                "label": "Chuva Acumulada",
+                "sublabel": "mm (30 dias)",
+                "data_key": "precip_30d",
+                "fallback_value": "102",
+                "fallback_variation": "▲ 22%",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "evapotranspiracao",
+                "label": "Evapotranspiração",
+                "sublabel": "mm (indicador de seca)",
+                "data_key": "et0",
+                "fallback_value": "4,3",
+                "fallback_variation": "▲ 0,6",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "dscr_ajustado",
+                "label": "DSCR Ajustado",
+                "sublabel": "Cobertura da dívida",
+                "data_key": "dscr",
+                "fallback_value": "1,42",
+                "fallback_variation": "▼ 0,05",
+                "variation_label": "vs trimestre anterior",
+            },
+        ],
+
+        "climate_summary": {
+            "title": "Sensibilidade Climática — Industrial",
+            "items": [
+                {"label": "Evento crítico",   "value": "Inundação → interrupção cadeia logística → inadimplência"},
+                {"label": "Hídrico",          "value": "Stress hídrico WRI > 3 → risco produção e licenciamento"},
+                {"label": "Regulatório",      "value": "GEE Scope 1+2 → risco carbono e custo compliance"},
+                {"label": "Índices chave",    "value": "Ocupação galpões, WRI Aqueduct, DSCR, CVaR"},
+            ],
+        },
+
+        "news_keywords": [
+            "industrial", "logístico", "galpão", "condomínio logístico", "supply chain",
+            "stress hídrico", "aqueduct", "inundação industrial", "emissões", "escopo 1",
+            "licenciamento ambiental", "dscr", "cvar",
+        ],
+
+        "alert_rules": [
+            {
+                "id": "inundacao_industrial",
+                "condition": "precipitation_sum_anomaly > 50",
+                "severity": "high",
+                "title": "Risco de inundação em parques industriais",
+                "description": "Chuva > 50% acima da média — risco de interrupção logística.",
+            },
+        ],
+    },
+
+    # ================================================================
+    # INFRAESTRUTURA URBANA
+    # ================================================================
+    "infraestrutura_urbana": {
+        "title": "Infra. Urbana",
+        "icon": "\U0001F306",
+        "accent_color": "#26C6DA",
+
+        "operational_cards": [
+            {
+                "id": "precipitacao_acum",
+                "label": "Precipitação Acumulada",
+                "icon": "\U0001F327",
+                "unit": "mm/30d",
+                "data_key": "precip_30d",
+                "fallback_value": "134",
+                "fallback_variation": "▲ 31%",
+            },
+            {
+                "id": "temp_maxima",
+                "label": "Temperatura Máxima",
+                "icon": "\U0001F321",
+                "unit": "°C",
+                "data_key": "temperature_max",
+                "fallback_value": "34,5",
+                "fallback_variation": "▲ 2,4 °C",
+            },
+            {
+                "id": "qualidade_ar",
+                "label": "Índice de Qualidade Ar",
+                "icon": "\U0001F4A8",
+                "unit": "IQAr",
+                "data_key": "iqar",
+                "fallback_value": "82",
+                "fallback_variation": "▲ 8 pts",
+            },
+            {
+                "id": "cobertura_vegetal",
+                "label": "Cobertura Vegetal",
+                "icon": "\U0001F333",
+                "unit": "%",
+                "data_key": "cobertura_vegetal",
+                "fallback_value": "18,3",
+                "fallback_variation": "▼ 0,5 p.p.",
+            },
+        ],
+
+        "main_risk_charts": [
+            {
+                "id": "precipitacao",
+                "title": "Precipitação Urbana",
+                "subtitle": "Anomalia (%) • Risco de alagamentos",
+                "data_source": "weather",
+                "weather_var": "precipitation_sum",
+                "location": "sudeste",
+                "chart_type": "bar_anomaly",
+                "color": "#26C6DA",
+                "days": 180,
+            },
+            {
+                "id": "temperatura_max",
+                "title": "Temperatura Máxima",
+                "subtitle": "°C • Ilha de calor urbano",
+                "data_source": "weather",
+                "weather_var": "temperature_2m_max",
+                "location": "sudeste",
+                "chart_type": "bar_anomaly",
+                "color": "#FF7043",
+                "days": 180,
+            },
+        ],
+
+        "secondary_risk_cards": [
+            {
+                "id": "chuva_7d",
+                "label": "Chuva Acumulada",
+                "sublabel": "mm (7 dias)",
+                "data_key": "precip_7d",
+                "fallback_value": "48",
+                "fallback_variation": "▲ 35%",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "temp_max_7d",
+                "label": "Temperatura Máx.",
+                "sublabel": "°C (média 7 dias)",
+                "data_key": "temperature_max",
+                "fallback_value": "34,5",
+                "fallback_variation": "▲ 2,4 °C",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "evap",
+                "label": "Evapotranspiração",
+                "sublabel": "mm (déficit hídrico)",
+                "data_key": "et0",
+                "fallback_value": "5,1",
+                "fallback_variation": "▲ 0,8",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "umidade_relativa",
+                "label": "Umidade Relativa",
+                "sublabel": "% (média 7 dias)",
+                "data_key": "humidity",
+                "fallback_value": "68",
+                "fallback_variation": "▼ 5 p.p.",
+                "variation_label": "vs média histórica",
+            },
+        ],
+
+        "climate_summary": {
+            "title": "Sensibilidade Climática — Infra. Urbana",
+            "items": [
+                {"label": "Evento crítico",   "value": "Inundação urbana → dano a infra. crítica → custo fiscal"},
+                {"label": "Crônico",          "value": "Ilha de calor + urbanização → pressão sobre drenagem e saúde"},
+                {"label": "Regulatório",      "value": "Sendai Framework → municípios precisam de planos aprovados"},
+                {"label": "Fontes chave",     "value": "CEMADEN alertas, INMET estações, ANA HidroWeb, IBGE urbano"},
+            ],
+        },
+
+        "news_keywords": [
+            "infraestrutura urbana", "saneamento", "drenagem", "alagamento", "desabamento",
+            "defesa civil", "cemaden", "plano diretor", "ilha de calor", "qualidade do ar",
+            "sendai", "resiliência urbana", "enchente",
+        ],
+
+        "alert_rules": [
+            {
+                "id": "inundacao_urbana",
+                "condition": "precipitation_sum_anomaly > 40",
+                "severity": "high",
+                "title": "Risco de inundação urbana",
+                "description": "Precipitação extrema — risco de danos a infraestrutura crítica e desabamentos.",
+            },
+            {
+                "id": "onda_calor_urbano",
+                "condition": "temperature_2m_max > 39",
+                "severity": "high",
+                "title": "Onda de calor urbano",
+                "description": "Temperatura > 39°C — pressão sobre sistemas de energia e saúde pública.",
+            },
+        ],
+    },
+
+    # ================================================================
+    # HOTELARIA
+    # ================================================================
+    "hotelaria": {
+        "title": "Hotelaria",
+        "icon": "\U0001F3E8",
+        "accent_color": "#AB47BC",
+
+        "operational_cards": [
+            {
+                "id": "revpar",
+                "label": "RevPAR",
+                "icon": "\U0001F3E8",
+                "unit": "R$/quarto",
+                "data_key": "revpar",
+                "fallback_value": "284",
+                "fallback_variation": "▲ 6,2%",
+            },
+            {
+                "id": "ocupacao_hotel",
+                "label": "Taxa de Ocupação",
+                "icon": "\U0001F4CA",
+                "unit": "%",
+                "data_key": "ocupacao_hotel",
+                "fallback_value": "71,4",
+                "fallback_variation": "▲ 3,1 p.p.",
+            },
+            {
+                "id": "custo_energia_hotel",
+                "label": "Custo de Energia",
+                "icon": "⚡",
+                "unit": "R$/hóspede",
+                "data_key": "custo_energia_hotel",
+                "fallback_value": "18,4",
+                "fallback_variation": "▲ 4%",
+            },
+            {
+                "id": "dscr_hotel",
+                "label": "DSCR Hoteleiro",
+                "icon": "\U0001F4B0",
+                "unit": "x",
+                "data_key": "dscr_hotel",
+                "fallback_value": "1,38",
+                "fallback_variation": "▼ 0,04",
+            },
+        ],
+
+        "main_risk_charts": [
+            {
+                "id": "precipitacao",
+                "title": "Precipitação no Destino",
+                "subtitle": "Anomalia (%) • Risco de fechamento",
+                "data_source": "weather",
+                "weather_var": "precipitation_sum",
+                "location": "nordeste",
+                "chart_type": "bar_anomaly",
+                "color": "#AB47BC",
+                "days": 180,
+            },
+            {
+                "id": "temperatura_max",
+                "title": "Temperatura Máxima",
+                "subtitle": "°C • Sazonalidade e conforto térmico",
+                "data_source": "weather",
+                "weather_var": "temperature_2m_max",
+                "location": "nordeste",
+                "chart_type": "bar_anomaly",
+                "color": "#FF7043",
+                "days": 180,
+            },
+        ],
+
+        "secondary_risk_cards": [
+            {
+                "id": "temp_max",
+                "label": "Temperatura Máxima",
+                "sublabel": "°C (média 7 dias)",
+                "data_key": "temperature_max",
+                "fallback_value": "33,8",
+                "fallback_variation": "▲ 1,9 °C",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "chuva_30d",
+                "label": "Chuva Acumulada",
+                "sublabel": "mm (30 dias)",
+                "data_key": "precip_30d",
+                "fallback_value": "58",
+                "fallback_variation": "▼ 12%",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "umidade",
+                "label": "Umidade Relativa",
+                "sublabel": "% (conforto hóspedes)",
+                "data_key": "humidity",
+                "fallback_value": "72",
+                "fallback_variation": "▼ 3 p.p.",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "spread_cri_hotel",
+                "label": "Spread CRI/Debênture",
+                "sublabel": "bps vs. NTN-B",
+                "data_key": "spread_cri_hotel",
+                "fallback_value": "178",
+                "fallback_variation": "▲ 15 bps",
+                "variation_label": "vs mês anterior",
+            },
+        ],
+
+        "climate_summary": {
+            "title": "Sensibilidade Climática — Hotelaria",
+            "items": [
+                {"label": "Evento crítico",   "value": "Ciclone/chuva extrema → fechamento destino → queda RevPAR"},
+                {"label": "Crônico (2040)",   "value": "Erosão costeira + ΔT → degradação atrativos → desvalorização"},
+                {"label": "Sazonalidade",     "value": "Destinos tropicais: El Niño piora estação chuvosa — ENSO key"},
+                {"label": "Índices chave",    "value": "RevPAR, ocupação, DSCR, cobertura seguro, ONI/ENSO"},
+            ],
+        },
+
+        "news_keywords": [
+            "hotelaria", "hotel", "resort", "revpar", "ocupação hoteleira", "turismo",
+            "destino turístico", "enchente litoral", "erosão costeira", "coral branqueamento",
+            "cri hoteleiro", "fundo hoteleiro", "dscr hotel",
+        ],
+
+        "alert_rules": [
+            {
+                "id": "evento_destino",
+                "condition": "precipitation_sum_anomaly > 60",
+                "severity": "high",
+                "title": "Evento climático no destino",
+                "description": "Precipitação extrema no destino — risco de fechamento e queda de RevPAR.",
+            },
+        ],
+    },
+
+    # ================================================================
+    # SAÚDE
+    # ================================================================
+    "saude": {
+        "title": "Saúde",
+        "icon": "\U0001F3E5",
+        "accent_color": "#EF5350",
+
+        "operational_cards": [
+            {
+                "id": "ocupacao_hosp",
+                "label": "Ocupação Hospitalar",
+                "icon": "\U0001F3E5",
+                "unit": "%",
+                "data_key": "ocupacao_hosp",
+                "fallback_value": "78,4",
+                "fallback_variation": "▲ 4,2 p.p.",
+            },
+            {
+                "id": "custo_energia_hosp",
+                "label": "Custo Energia (UTI)",
+                "icon": "⚡",
+                "unit": "kWh/m²/ano",
+                "data_key": "custo_energia_hosp",
+                "fallback_value": "420",
+                "fallback_variation": "▲ 2,8%",
+            },
+            {
+                "id": "redundancia",
+                "label": "Redundância Sistemas",
+                "icon": "\U0001F50B",
+                "unit": "horas",
+                "data_key": "redundancia_horas",
+                "fallback_value": "72",
+                "fallback_variation": "—",
+            },
+            {
+                "id": "dscr_saude",
+                "label": "DSCR Hospitalar",
+                "icon": "\U0001F4B0",
+                "unit": "x",
+                "data_key": "dscr_saude",
+                "fallback_value": "1,51",
+                "fallback_variation": "▼ 0,06",
+            },
+        ],
+
+        "main_risk_charts": [
+            {
+                "id": "temperatura_max",
+                "title": "Temperatura Máxima",
+                "subtitle": "°C • Ondas de calor e demanda UTI",
+                "data_source": "weather",
+                "weather_var": "temperature_2m_max",
+                "location": "sudeste",
+                "chart_type": "bar_anomaly",
+                "color": "#EF5350",
+                "days": 180,
+            },
+            {
+                "id": "precipitacao",
+                "title": "Precipitação",
+                "subtitle": "Anomalia (%) • Surtos vetoriais pós-evento",
+                "data_source": "weather",
+                "weather_var": "precipitation_sum",
+                "location": "sudeste",
+                "chart_type": "bar_anomaly",
+                "color": "#26C6DA",
+                "days": 180,
+            },
+        ],
+
+        "secondary_risk_cards": [
+            {
+                "id": "temp_max",
+                "label": "Temperatura Máxima",
+                "sublabel": "°C (média 7 dias)",
+                "data_key": "temperature_max",
+                "fallback_value": "33,6",
+                "fallback_variation": "▲ 2,0 °C",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "chuva_30d",
+                "label": "Chuva Acumulada",
+                "sublabel": "mm (30 dias)",
+                "data_key": "precip_30d",
+                "fallback_value": "112",
+                "fallback_variation": "▲ 28%",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "umidade",
+                "label": "Umidade Relativa",
+                "sublabel": "% (vetores de doença)",
+                "data_key": "humidity",
+                "fallback_value": "75",
+                "fallback_variation": "▲ 4 p.p.",
+                "variation_label": "vs média histórica",
+            },
+            {
+                "id": "spread_cri_saude",
+                "label": "Spread CRI/Debênture",
+                "sublabel": "bps vs. NTN-B",
+                "data_key": "spread_cri_saude",
+                "fallback_value": "162",
+                "fallback_variation": "▲ 10 bps",
+                "variation_label": "vs mês anterior",
+            },
+        ],
+
+        "climate_summary": {
+            "title": "Sensibilidade Climática — Saúde",
+            "items": [
+                {"label": "Evento crítico",   "value": "Inundação → falha de energia/água → risco operacional UTI"},
+                {"label": "Saúde pública",    "value": "Calor extremo → pico de internações → sobrecarga hospitalar"},
+                {"label": "Vetorial",         "value": "Chuvas + calor → dengue/leptospirose → demanda extra"},
+                {"label": "Índices chave",    "value": "Ocupação, redundância, DSCR, acreditação ONA/JCI"},
+            ],
+        },
+
+        "news_keywords": [
+            "saúde", "hospital", "clínica", "uti", "internação", "dengue", "leptospirose",
+            "onda de calor saúde", "anvisa", "ona", "jci", "credito hospitalar",
+            "cri saúde", "enchente hospital", "inundação hospital",
+        ],
+
+        "alert_rules": [
+            {
+                "id": "calor_saude",
+                "condition": "temperature_2m_max > 38",
+                "severity": "high",
+                "title": "Onda de calor — risco hospitalar",
+                "description": "Calor extremo → aumento de internações por heat stroke e colapso de demanda.",
+            },
+            {
+                "id": "vetorial_pos_chuva",
+                "condition": "precipitation_sum_anomaly > 40",
+                "severity": "medium",
+                "title": "Risco de surto vetorial pós-chuva",
+                "description": "Precipitação extrema favorece proliferação de dengue e leptospirose.",
+            },
+        ],
+    },
 }
 
 

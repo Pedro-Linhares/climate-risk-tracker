@@ -6,7 +6,7 @@ SECTORS = [
     {
         "id": "energia",
         "name": "Energia Eletrica",
-        "icon": "\u26A1",
+        "icon": "⚡",
         "active": True,
         "segments": [
             {
@@ -15,11 +15,11 @@ SECTORS = [
                 "active": True,
                 "subsectors": [
                     {"id": "hidreletrica", "name": "Hidreletrica", "icon": "\U0001F4A7", "sheet": "Energia Hidrelétrica"},
-                    {"id": "eolica", "name": "Eolica", "icon": "\U0001F32C\uFE0F", "sheet": "Energia Eólica"},
-                    {"id": "solar", "name": "Solar", "icon": "\u2600\uFE0F", "sheet": "Energia Solar"},
+                    {"id": "eolica", "name": "Eolica", "icon": "\U0001F32C️", "sheet": "Energia Eólica"},
+                    {"id": "solar", "name": "Solar", "icon": "☀️", "sheet": "Energia Solar"},
                     {"id": "termoeletrica", "name": "Termoeletrica", "icon": "\U0001F525", "sheet": "Termoelétrica"},
                     {"id": "biomassa", "name": "Biomassa", "icon": "\U0001F33F", "sheet": "Biomassa"},
-                    {"id": "nuclear", "name": "Nuclear", "icon": "\u2622\uFE0F", "sheet": "Nuclear"},
+                    {"id": "nuclear", "name": "Nuclear", "icon": "☢️", "sheet": "Nuclear"},
                 ],
             },
             {
@@ -30,7 +30,7 @@ SECTORS = [
                     {"id": "linhas_at",     "name": "Linhas AT",          "icon": "\U0001F50C"},
                     {"id": "subestacoes",   "name": "Subestacoes",        "icon": "\U0001F3ED"},
                     {"id": "interligacoes", "name": "Interligacoes",      "icon": "\U0001F517"},
-                    {"id": "obras_rap",     "name": "Obras e RAP",        "icon": "\U0001F3D7\uFE0F"},
+                    {"id": "obras_rap",     "name": "Obras e RAP",        "icon": "\U0001F3D7️"},
                 ],
             },
             {
@@ -39,9 +39,30 @@ SECTORS = [
                 "active": True,
                 "subsectors": [
                     {"id": "qualidade_op",  "name": "Qualidade (DEC/FEC)", "icon": "\U0001F4CA"},
-                    {"id": "perdas",        "name": "Perdas Tecnicas",     "icon": "\u26A1"},
-                    {"id": "redes_geo",     "name": "Redes e Geografia",   "icon": "\U0001F5FA\uFE0F"},
+                    {"id": "perdas",        "name": "Perdas Tecnicas",     "icon": "⚡"},
+                    {"id": "redes_geo",     "name": "Redes e Geografia",   "icon": "\U0001F5FA️"},
                     {"id": "mmgd",          "name": "MMGD",                "icon": "\U0001F331"},
+                ],
+            },
+        ],
+    },
+    {
+        "id": "edificacoes",
+        "name": "Edificações",
+        "icon": "\U0001F3D7️",
+        "active": True,
+        "segments": [
+            {
+                "id": "edificios",
+                "name": "Edifícios",
+                "active": True,
+                "subsectors": [
+                    {"id": "residencial",           "name": "Residencial",   "icon": "\U0001F3E0", "sheet": "Residencial"},
+                    {"id": "comercial",             "name": "Comercial",     "icon": "\U0001F3E2", "sheet": "Comercial"},
+                    {"id": "industrial",            "name": "Industrial",    "icon": "\U0001F3ED", "sheet": "Industrial"},
+                    {"id": "infraestrutura_urbana", "name": "Infra. Urbana", "icon": "\U0001F306", "sheet": "Infraestrutura Urbana"},
+                    {"id": "hotelaria",             "name": "Hotelaria",     "icon": "\U0001F3E8", "sheet": "Hotelaria"},
+                    {"id": "saude",                 "name": "Saúde",    "icon": "\U0001F3E5", "sheet": "Saúde"},
                 ],
             },
         ],
@@ -70,14 +91,22 @@ def get_subsectors(sector_id: str = "energia", segment_id: str = "geracao") -> l
 
 
 def get_subsector(subsector_id: str) -> dict | None:
-    """Busca um subsetor em todos os segmentos do setor energia."""
-    sector = get_sector("energia")
-    if not sector:
-        return None
-    for seg in sector.get("segments", []):
-        for sub in seg.get("subsectors", []):
-            if sub["id"] == subsector_id:
-                return sub
+    """Busca um subsetor em TODOS os setores e segmentos."""
+    for sector in SECTORS:
+        for seg in sector.get("segments", []):
+            for sub in seg.get("subsectors", []):
+                if sub["id"] == subsector_id:
+                    return sub
+    return None
+
+
+def get_sector_for_subsector(subsector_id: str) -> dict | None:
+    """Retorna o setor pai de qualquer subsetor."""
+    for sector in SECTORS:
+        for seg in sector.get("segments", []):
+            for sub in seg.get("subsectors", []):
+                if sub["id"] == subsector_id:
+                    return sector
     return None
 
 
